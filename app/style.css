@@ -1,0 +1,129 @@
+/* Keluarga Wijaya — warm paper, deep green money ink, one accent for warnings. No webfonts, no images:
+   everything is drawn with CSS and inline SVG so the site works fully offline. */
+
+:root {
+  --paper: #f7f3ea;
+  --card: #fffdf7;
+  --ink: #22302a;
+  --dim: #66736b;
+  --line: #ddd5c2;
+  --green: #1f6f43;
+  --green-deep: #14522f;
+  --gold: #c08a1e;
+  --red: #b23a2e;
+  --amber: #b97a16;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Liberation Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--green); }
+
+/* ---------- header ---------- */
+.topbar { background: var(--green-deep); color: #f2efe4; position: sticky; top: 0; z-index: 5; }
+.topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 12px; background: #f2efe4; color: var(--green-deep);
+  display: grid; place-items: center; font-family: Georgia, serif; font-size: 24px; font-weight: bold;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-size: 19px; }
+.brand-text small { color: #bcd4c2; font-size: 13px; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tabs a {
+  color: #dcebe0; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: 15px;
+}
+.tabs a:hover { background: rgba(255, 255, 255, 0.12); }
+.tabs a.on { background: #f2efe4; color: var(--green-deep); font-weight: bold; }
+
+/* ---------- layout & cards ---------- */
+main { padding-top: 22px; padding-bottom: 8px; }
+h1.page { font-family: Georgia, "Liberation Serif", serif; font-size: 30px; margin: 2px 0 4px 0; }
+p.lede { color: var(--dim); margin: 0 0 18px 0; max-width: 720px; }
+.grid { display: grid; gap: 16px; }
+.grid.cards { grid-template-columns: repeat(4, 1fr); }
+.grid.two { grid-template-columns: 1.55fr 1fr; align-items: start; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 16px;
+}
+.card h2 { font-size: 17px; margin: 0 0 4px 0; }
+.card h2 .sub { color: var(--dim); font-weight: normal; font-size: 13.5px; }
+.stat .label { color: var(--dim); font-size: 13.5px; letter-spacing: 0.4px; text-transform: uppercase; }
+.stat .value { font-size: 27px; font-weight: bold; margin: 3px 0 2px 0; font-variant-numeric: tabular-nums; }
+.stat .note { color: var(--dim); font-size: 13.5px; }
+.stat.hero { background: var(--green); border-color: var(--green); color: #eef5ee; }
+.stat.hero .label, .stat.hero .note { color: #c4dcc9; }
+
+/* ---------- budget bars ---------- */
+.bar-row { margin: 13px 0; }
+.bar-row .bar-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+.bar-row .bar-head .amt { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar-track { height: 12px; background: #eee7d5; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.chip { font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { background: #e2f1e5; color: var(--green-deep); }
+.chip.warn { background: #f7ead0; color: var(--amber); }
+.chip.over { background: #f8ded9; color: var(--red); }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; color: var(--dim); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; padding: 8px 8px; border-bottom: 2px solid var(--line); }
+td { padding: 9px 8px; border-bottom: 1px solid #ece5d2; vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.income td.num { color: var(--green); font-weight: bold; }
+.cat-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+
+/* ---------- forms & buttons ---------- */
+form.add { display: grid; grid-template-columns: 150px 1fr 170px 140px auto; gap: 10px; align-items: end; }
+form.add label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; color: var(--dim); }
+input, select {
+  font: inherit; font-size: 15px; padding: 9px 10px; border: 1px solid var(--line);
+  border-radius: 9px; background: #fff; color: var(--ink); width: 100%;
+}
+button {
+  font: inherit; font-weight: bold; border: 0; border-radius: 9px; padding: 10px 16px;
+  background: var(--green); color: #fff; cursor: pointer;
+}
+button:hover { background: var(--green-deep); }
+button.ghost { background: transparent; color: var(--green); border: 1.5px solid var(--green); padding: 6px 12px; font-size: 14px; }
+button.ghost:hover { background: #e2f1e5; }
+
+/* ---------- bills ---------- */
+.bill { display: flex; align-items: center; gap: 14px; padding: 12px 2px; border-bottom: 1px solid #ece5d2; }
+.bill:last-child { border-bottom: 0; }
+.bill .when { width: 86px; flex: none; color: var(--dim); font-size: 14px; }
+.bill .what { flex: 1; }
+.bill .amt { font-variant-numeric: tabular-nums; font-weight: bold; white-space: nowrap; }
+.bill.paid .what, .bill.paid .amt { color: var(--dim); text-decoration: line-through; }
+.due-soon { color: var(--red); font-weight: bold; }
+
+/* ---------- misc ---------- */
+.legend { display: flex; gap: 18px; color: var(--dim); font-size: 13.5px; margin-top: 8px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
+.tip { background: #fdf6df; border: 1px solid #ecd9a0; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 16px; }
+.tip strong { color: var(--amber); }
+.foot { color: var(--dim); font-size: 13.5px; padding-bottom: 26px; }
+.empty { color: var(--dim); padding: 14px 0; }
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  .grid.cards { grid-template-columns: repeat(2, 1fr); }
+  .grid.two { grid-template-columns: 1fr; }
+  form.add { grid-template-columns: 1fr 1fr; }
+  h1.page { font-size: 25px; }
+  .stat .value { font-size: 22px; }
+  td.hideS, th.hideS { display: none; }
+  .topbar-in { justify-content: center; text-align: center; }
+  .brand { flex-direction: column; gap: 6px; }
+  .tabs { justify-content: center; }
+}
